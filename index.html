@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Riri ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.page{
+    position:absolute;
+    text-align:center;
+    color:white;
+    transition:1s;
+}
+
+.hidden{
+    opacity:0;
+    pointer-events:none;
+    transform:scale(0.8);
+}
+
+.box{
+    width:700px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 20px pink;
+    color:#ff4d6d;
+}
+
+#ketik{
+    font-size:28px;
+    line-height:50px;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    font-size:20px;
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 0 15px hotpink;
+    margin:10px;
+}
+
+/* hati */
+.heart{
+    position:absolute;
+    top:-50px;
+    font-size:25px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    100%{
+        transform:translateY(110vh);
+    }
+}
+
+/* bunga */
+.flower{
+    position:absolute;
+    top:-50px;
+    font-size:20px;
+    animation:flowerfall linear infinite;
+}
+
+@keyframes flowerfall{
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="musik" autoplay loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- OPENING -->
+<div id="page0" class="page">
+    <div class="box">
+        <h2>🌸 Loading Love Story...</h2>
+        <p>Please wait sayang ❤️</p>
+        <button onclick="start()">Start 💖</button>
+    </div>
+</div>
+
+<!-- KETIK -->
+<div id="page1" class="page hidden">
+    <div class="box">
+        <div id="ketik"></div>
+        <button onclick="next()">Continue ❤️</button>
+    </div>
+</div>
+
+<!-- SLIDE ENGLISH -->
+<div id="page2" class="page hidden">
+    <div class="box">
+        <h2>💌 A Message For You</h2>
+        <p>
+        I’m really lucky to have you ❤️<br><br>
+        Keep going and stay strong in your days.<br><br>
+        I hope your life is always filled with happiness.<br><br>
+        I’m really proud of you ❤️
+        </p>
+        <button onclick="finalSlide()">Next 💖</button>
+    </div>
+</div>
+
+<!-- FOTO 4 -->
+<div id="page3" class="page hidden">
+    <div class="box">
+
+        <h2>❤️ YOU ARE MY WORLD ❤️</h2>
+
+        <div>
+            <img src="foto.jpg">
+            <img src="foto.jpg (4).jpeg">
+            <img src="foto.jpg (5).jpeg">
+            <img src="foto.jpg (3) copy.jpeg">
+        </div>
+
+        <h3>I LOVE YOU FOREVER 💖</h3>
+
+    </div>
+</div>
+
+<script>
+
+/* hati + bunga jatuh */
+for(let i=0;i<40;i++){
+
+let h=document.createElement("div");
+h.innerHTML="❤️";
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+
+let f=document.createElement("div");
+f.innerHTML="🌸";
+f.className="flower";
+f.style.left=Math.random()*100+"vw";
+f.style.animationDuration=(4+Math.random()*6)+"s";
+document.body.appendChild(f);
+
+}
+
+/* start */
+function start(){
+document.getElementById("musik").play();
+
+document.getElementById("page0").classList.add("hidden");
+document.getElementById("page1").classList.remove("hidden");
+
+typing();
+}
+
+/* ketik */
+function typing(){
+
+let text = "Hey... 😳 I have something special for you...";
+let i = 0;
+
+function run(){
+    if(i < text.length){
+        document.getElementById("ketik").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(run,40);
+    }
+}
+run();
+}
+
+/* slide ke pesan */
+function next(){
+document.getElementById("page1").classList.add("hidden");
+document.getElementById("page2").classList.remove("hidden");
+}
+
+/* ke foto */
+function finalSlide(){
+document.getElementById("page2").classList.add("hidden");
+document.getElementById("page3").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
